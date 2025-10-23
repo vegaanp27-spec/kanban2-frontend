@@ -30,7 +30,8 @@ export default function Register() {
     setLoading(true);
     try {
       const base = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
-      const resp = await fetch(`${base}/api/usersUsers/register`, {
+      const url = `${base}/api/users/register`;
+      const resp = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -46,7 +47,9 @@ export default function Register() {
       }
     } catch (err) {
       // Connection refused or network errors will be caught here
-      setMessage({ type: 'error', text: err.message || 'Error de red: no se pudo conectar con el servidor' });
+      const base = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
+      const url = `${base}/api/users/register`;
+      setMessage({ type: 'error', text: `Error al conectar con ${url}: ${err.message || 'no se pudo conectar con el servidor'}` });
     } finally {
       setLoading(false);
     }
